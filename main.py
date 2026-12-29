@@ -73,6 +73,9 @@ async def on_ready():
         if not bot.get_cog("LiaAdmin"):
             await bot.load_extension("admin")
             log.info("Módulo de administración cargado")
+        if not bot.get_cog("Aron"):
+            await bot.load_extension("aron")
+            log.info("Personalidad Aron cargada")
         synced = await bot.tree.sync()
         log.info("%s comandos slash sincronizados", len(synced))
     except Exception:
