@@ -69,10 +69,13 @@ async def send_chunks(destination, text: str):
 async def on_ready():
     log.info("LIA conectada como %s", bot.user)
     try:
+        if not bot.get_cog("LiaAdmin"):
+            await bot.load_extension("admin")
+            log.info("Módulo de administración cargado")
         synced = await bot.tree.sync()
         log.info("%s comandos slash sincronizados", len(synced))
     except Exception:
-        log.exception("Error sincronizando comandos")
+        log.exception("Error cargando administración o sincronizando comandos")
 
 @bot.event
 async def on_message(message: discord.Message):
@@ -204,7 +207,8 @@ async def ayuda(ctx):
         "• /lia_canal — configurar un canal (administradores).\n"
         "• /lia_canales — ver la configuración (administradores).\n"
         "• /recordar, /memoria, /olvidar — memoria global.\n"
-        "• /recordar_privado, /memoria_privada, /olvidar_privado — memoria privada por DM."
+        "• /recordar_privado, /memoria_privada, /olvidar_privado — memoria privada por DM.\n"
+        "• /lia_admin_ayuda — funciones administrativas (propietario autorizado)."
     )
 
 if __name__ == "__main__":
