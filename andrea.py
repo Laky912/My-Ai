@@ -86,10 +86,17 @@ class Andrea(commands.Cog):
         await interaction.response.defer(ephemeral=True, thinking=True)
         try:
             overwrites = {
-                interaction.guild.default_role: discord.PermissionOverwrite(view_channel=False),
-                interaction.user: discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True, attach_files=True, embed_links=True),
-                interaction.guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True, manage_webhooks=True, manage_channels=True)
+                role: discord.PermissionOverwrite(view_channel=False)
+                for role in interaction.guild.roles
             }
+            overwrites[interaction.user] = discord.PermissionOverwrite(
+                view_channel=True, send_messages=True, read_message_history=True,
+                attach_files=True, embed_links=True
+            )
+            overwrites[interaction.guild.me] = discord.PermissionOverwrite(
+                view_channel=True, send_messages=True, read_message_history=True,
+                manage_webhooks=True, manage_channels=True
+            )
             channel = await interaction.guild.create_text_channel(
                 "andrea-privado", category=categoria, overwrites=overwrites,
                 topic="Espacio privado de Andrea. Acceso exclusivo para su propietario.",
