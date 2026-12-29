@@ -133,6 +133,8 @@ async def lia_canal(interaction: discord.Interaction, canal: discord.TextChannel
     labels = {"always": "responderá a todos los mensajes", "mention": "solo responderá cuando la mencionen", "off": "no responderá en este canal"}
     await interaction.response.send_message(f"Configuración guardada: {canal.mention}: LIA {labels[modo.value]}.", ephemeral=True)
 
+bot.tree.add_command(lia_canal)
+
 @bot.tree.command(name="lia_canales", description="Muestra los canales configurados para LIA")
 @app_commands.checks.has_permissions(manage_guild=True)
 async def lia_canales(interaction: discord.Interaction):
