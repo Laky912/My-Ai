@@ -21,6 +21,7 @@ if not TOKEN or not API_KEY:
 
 intents = discord.Intents.default()
 intents.message_content = True
+intents.members = True
 bot = commands.Bot(command_prefix=PREFIX, intents=intents, help_command=None)
 ai = genai.Client(api_key=API_KEY)
 memory = MemoryStore(DB_PATH)
